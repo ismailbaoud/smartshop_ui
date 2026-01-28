@@ -1,7 +1,22 @@
 // API Configuration and Endpoints
 
-export const API_BASE_URL =
-  process.env.REACT_APP_API_BASE_URL || "http://localhost:8080";
+const resolveApiBaseUrl = (): string => {
+  if (process.env.REACT_APP_API_BASE_URL) {
+    return process.env.REACT_APP_API_BASE_URL;
+  }
+
+  if (process.env.NODE_ENV === "development") {
+    return "";
+  }
+
+  if (typeof window !== "undefined") {
+    return window.location.origin;
+  }
+
+  return "";
+};
+
+export const API_BASE_URL = resolveApiBaseUrl();
 
 // Auth Endpoints
 export const AUTH_ENDPOINTS = {
@@ -47,7 +62,7 @@ export const PAYMENT_ENDPOINTS = {
 
 // Promo Code Endpoints
 export const PROMO_ENDPOINTS = {
-  BASE: "/api/promocodes",
-  VALIDATE: "/api/promocodes/validate",
-  BY_CODE: "/api/promocodes",
+  BASE: "/api/promos",
+  VALIDATE: "/api/promos/validate",
+  BY_CODE: "/api/promos",
 };
