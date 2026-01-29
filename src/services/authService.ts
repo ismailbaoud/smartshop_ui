@@ -24,6 +24,14 @@ export const login = async (
 /**
  * Get current authenticated user
  */
+export const registerAdmin = async (
+  userData: UserRequest,
+): Promise<UserResponse> => {
+  return register({
+    ...userData,
+    role: userData.role ?? "ADMIN",
+  });
+};
 export const getCurrentUser = async (): Promise<UserResponse> => {
   try {
     const response = await api.get<UserResponse>(AUTH_ENDPOINTS.ME);
@@ -52,10 +60,10 @@ export const register = async (
   userData: UserRequest,
 ): Promise<UserResponse> => {
   try {
-    const response = await api.post<UserResponse>(
-      AUTH_ENDPOINTS.REGISTER,
-      userData,
-    );
+    const response = await api.post<UserResponse>(AUTH_ENDPOINTS.REGISTER, {
+      ...userData,
+      role: userData.role ?? "CLIENT",
+    });
     return response.data;
   } catch (error) {
     throw new Error(handleApiError(error));
@@ -66,6 +74,7 @@ const authService = {
   login,
   logout,
   register,
+  registerAdmin,
   getCurrentUser,
 };
 
