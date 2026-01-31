@@ -1,7 +1,7 @@
 // Custom hook for authentication
 
-import { useDispatch, useSelector } from 'react-redux';
-import { AppDispatch, RootState } from '../store/store';
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "../store/store";
 import {
   loginUser,
   logoutUser,
@@ -12,16 +12,18 @@ import {
   selectUser,
   selectAuthLoading,
   selectAuthError,
-} from '../store/slices/authSlice';
-import { LoginRequest, UserRequest } from '../types/auth.types';
-import { Role } from '../types/enums';
+} from "../store/slices/authSlice";
+import { LoginRequest, UserRequest } from "../types/auth.types";
+import { Role } from "../types/enums";
 
 export const useAuth = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   // Selectors
   const auth = useSelector((state: RootState) => selectAuth(state));
-  const isAuthenticated = useSelector((state: RootState) => selectIsAuthenticated(state));
+  const isAuthenticated = useSelector((state: RootState) =>
+    selectIsAuthenticated(state),
+  );
   const user = useSelector((state: RootState) => selectUser(state));
   const loading = useSelector((state: RootState) => selectAuthLoading(state));
   const error = useSelector((state: RootState) => selectAuthError(state));
@@ -37,6 +39,10 @@ export const useAuth = () => {
 
   const register = async (userData: UserRequest) => {
     return dispatch(registerUser(userData));
+  };
+
+  const registerAdmin = async (userData: UserRequest) => {
+    return dispatch(registerUser({ ...userData, role: Role.ADMIN }));
   };
 
   const clearAuthError = () => {
@@ -68,6 +74,7 @@ export const useAuth = () => {
     login,
     logout,
     register,
+    registerAdmin,
     clearAuthError,
 
     // Helpers
