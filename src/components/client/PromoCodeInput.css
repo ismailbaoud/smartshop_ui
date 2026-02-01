@@ -1,0 +1,256 @@
+/* PromoCodeInput Component Styles */
+
+.promo-code-input {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #dee2e6;
+}
+
+.promo-code-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #495057;
+  font-size: 0.95rem;
+}
+
+.promo-code-field {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.promo-input {
+  flex: 1;
+  padding: 0.75rem 1rem;
+  border: 2px solid #ced4da;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.promo-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.promo-input:disabled {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.promo-input-error {
+  border-color: #dc3545;
+}
+
+.promo-input-error:focus {
+  border-color: #dc3545;
+  box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+}
+
+.promo-input-success {
+  border-color: #28a745;
+}
+
+.promo-input-success:focus {
+  border-color: #28a745;
+  box-shadow: 0 0 0 0.2rem rgba(40, 167, 69, 0.25);
+}
+
+.promo-apply-btn,
+.promo-remove-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  min-width: 100px;
+}
+
+.promo-apply-btn {
+  background-color: #007bff;
+  color: white;
+}
+
+.promo-apply-btn:hover:not(:disabled) {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.promo-apply-btn:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.promo-remove-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.promo-remove-btn:hover:not(:disabled) {
+  background-color: #c82333;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.promo-remove-btn:disabled {
+  background-color: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+/* Spinner for loading state */
+.spinner-border {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  vertical-align: text-bottom;
+  border: 0.2em solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spinner-border 0.75s linear infinite;
+}
+
+.spinner-border-sm {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-width: 0.15em;
+}
+
+@keyframes spinner-border {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Message styles */
+.promo-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.promo-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.promo-error {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+.promo-success {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.promo-success-details {
+  flex: 1;
+}
+
+.promo-code-display {
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+}
+
+.promo-code-display strong {
+  color: #0c5460;
+  background-color: #bee5eb;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+}
+
+/* Promo info section */
+.promo-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background-color: #fff;
+  border-radius: 6px;
+  border: 1px solid #dee2e6;
+}
+
+.promo-info-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.promo-info-label {
+  font-size: 0.85rem;
+  color: #6c757d;
+}
+
+.promo-info-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #007bff;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .promo-code-input {
+    padding: 0.75rem;
+  }
+
+  .promo-code-field {
+    flex-direction: column;
+  }
+
+  .promo-apply-btn,
+  .promo-remove-btn {
+    width: 100%;
+    min-width: auto;
+  }
+
+  .promo-input {
+    font-size: 0.9rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .promo-message {
+    font-size: 0.85rem;
+    padding: 0.6rem 0.8rem;
+  }
+
+  .promo-info {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+/* Accessibility */
+.promo-input:focus-visible {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+.promo-apply-btn:focus-visible,
+.promo-remove-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
