@@ -1,0 +1,388 @@
+/* ==========================================================================
+   Client Management – Stitch-inspired theming
+   ========================================================================== */
+
+.client-list-page {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(13, 70, 242, 0.05),
+            rgba(16, 20, 34, 0.02)
+        ),
+        var(--color-surface-50);
+    min-height: 100%;
+    border-radius: var(--radius-md);
+}
+
+.client-list-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.client-list-header h1 {
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
+    font-weight: 800;
+    color: var(--color-text-900);
+    margin: 0;
+}
+
+.client-list-header .subtitle {
+    margin-top: 0.35rem;
+}
+
+.client-list-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+/* Alerts ------------------------------------------------------------------ */
+
+.alert {
+    border-radius: var(--radius-sm);
+    padding: 0.95rem 1.25rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-sm);
+}
+
+.alert--success {
+    background: rgba(15, 157, 88, 0.12);
+    border-color: rgba(15, 157, 88, 0.28);
+    color: var(--color-success-500);
+}
+
+.alert--error {
+    background: rgba(239, 83, 80, 0.12);
+    border-color: rgba(239, 83, 80, 0.28);
+    color: var(--color-danger-500);
+}
+
+/* Filters panel ----------------------------------------------------------- */
+
+.filters-card {
+    background: var(--color-surface-0);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(16, 20, 34, 0.08);
+    box-shadow: var(--shadow-sm);
+    padding: clamp(1.25rem, 2vw, 1.75rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.filters-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.filters-grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.filter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.filter-field label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--color-text-500);
+}
+
+.filter-field input,
+.filter-field select {
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(16, 20, 34, 0.12);
+    background: var(--color-surface-0);
+    padding: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--color-text-700);
+    transition:
+        border var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+    outline: none;
+    border-color: rgba(13, 70, 242, 0.45);
+    box-shadow: 0 0 0 4px rgba(13, 70, 242, 0.12);
+}
+
+.filters-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* Stats summary ----------------------------------------------------------- */
+
+.stats-panel {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.25rem;
+}
+
+.stat-card {
+    border-radius: var(--radius-md);
+    padding: 1.5rem;
+    background: var(--color-surface-0);
+    border: 1px solid rgba(16, 20, 34, 0.06);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(13, 70, 242, 0.08),
+        rgba(13, 70, 242, 0.03)
+    );
+    opacity: 0;
+    transition: opacity var(--transition-base);
+}
+
+.stat-card:hover::before {
+    opacity: 1;
+}
+
+.stat-card__label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-300);
+    font-weight: 700;
+}
+
+.stat-card__value {
+    font-size: clamp(1.6rem, 2.4vw, 2rem);
+    font-weight: 800;
+    color: var(--color-text-900);
+}
+
+.stat-card__hint {
+    font-size: 0.85rem;
+    color: var(--color-text-300);
+}
+
+/* Table ------------------------------------------------------------------- */
+
+.table-surface {
+    background: var(--color-surface-0);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(16, 20, 34, 0.08);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.clients-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 960px;
+}
+
+.clients-table thead {
+    background: var(--color-surface-100);
+    color: var(--color-text-500);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.72rem;
+}
+
+.clients-table th {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-weight: 700;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+}
+
+.clients-table th:hover {
+    color: var(--color-primary-500);
+}
+
+.clients-table td {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid rgba(16, 20, 34, 0.06);
+    color: var(--color-text-700);
+    font-size: 0.95rem;
+}
+
+.clients-table tbody tr {
+    transition:
+        background var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+.clients-table tbody tr:hover {
+    background: rgba(13, 70, 242, 0.05);
+    box-shadow: inset 4px 0 0 rgba(13, 70, 242, 0.65);
+}
+
+.clients-table tbody tr:active {
+    background: rgba(13, 70, 242, 0.08);
+}
+
+.clients-table .actions {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+/* Badge styles ------------------------------------------------------------ */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(16, 20, 34, 0.06);
+    color: var(--color-text-700);
+}
+
+.badge--silver {
+    background: linear-gradient(135deg, #d7d7d7, #bfbfbf);
+    color: #2d3040;
+}
+
+.badge--gold {
+    background: linear-gradient(135deg, #ffd700, #f6c343);
+    color: #2d3040;
+}
+
+.badge--platinum {
+    background: linear-gradient(135deg, #e5e4e2, #b9b6b2);
+    color: #2d3040;
+}
+
+.badge--basic {
+    background: linear-gradient(135deg, #6c757d, #5a6268);
+    color: #ffffff;
+}
+
+/* Empty / loading states -------------------------------------------------- */
+
+.table-empty-state {
+    padding: 2.5rem;
+    text-align: center;
+    color: var(--color-text-300);
+    font-style: italic;
+}
+
+.loading-row {
+    padding: 2rem;
+    text-align: center;
+}
+
+/* Buttons (contextual) ---------------------------------------------------- */
+
+.btn-compact {
+    padding: 0.45rem 0.9rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(16, 20, 34, 0.12);
+    background: var(--color-surface-0);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text-500);
+    transition:
+        background var(--transition-base),
+        color var(--transition-base),
+        border var(--transition-base);
+}
+
+.btn-compact:hover {
+    border-color: rgba(13, 70, 242, 0.35);
+    color: var(--color-primary-500);
+    background: rgba(13, 70, 242, 0.05);
+}
+
+.btn-compact--danger {
+    border-color: rgba(239, 83, 80, 0.28);
+    color: var(--color-danger-500);
+}
+
+.btn-compact--danger:hover {
+    background: rgba(239, 83, 80, 0.12);
+    border-color: rgba(239, 83, 80, 0.42);
+}
+
+/* Responsive adjustments -------------------------------------------------- */
+
+@media (max-width: 1024px) {
+    .table-surface {
+        border-radius: var(--radius-md);
+    }
+}
+
+@media (max-width: 720px) {
+    .client-list-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .client-list-actions {
+        width: 100%;
+    }
+
+    .client-list-actions .btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .filters-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 520px) {
+    .client-list-page {
+        padding: 1rem;
+    }
+
+    .filters-card {
+        padding: 1rem;
+    }
+
+    .stat-card {
+        padding: 1.25rem;
+    }
+
+    .table-wrapper {
+        margin: 0 -1rem;
+    }
+}

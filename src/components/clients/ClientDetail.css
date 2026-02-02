@@ -1,0 +1,447 @@
+/* ==========================================================================
+   Client Detail View – Stitch-inspired styling
+   ========================================================================== */
+
+.client-detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: clamp(1.5rem, 3vw, 2.5rem);
+    background:
+        linear-gradient(
+            135deg,
+            rgba(13, 70, 242, 0.05),
+            rgba(16, 20, 34, 0.02)
+        ),
+        var(--color-surface-50);
+    border-radius: var(--radius-md);
+    min-height: 100%;
+}
+
+/* Header ------------------------------------------------------------------ */
+
+.client-detail-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.client-detail-header h1 {
+    margin: 0;
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    font-weight: 800;
+    color: var(--color-text-900);
+}
+
+.client-detail-header .subtitle {
+    margin-top: 0.4rem;
+    color: var(--color-text-300);
+    letter-spacing: 0.02em;
+}
+
+.client-detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.client-detail-actions .btn {
+    min-width: 160px;
+}
+
+/* Alert banners ----------------------------------------------------------- */
+
+.alert-banner {
+    border-radius: var(--radius-sm);
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border: 1px solid transparent;
+    box-shadow: var(--shadow-sm);
+    font-weight: 600;
+}
+
+.alert-banner--success {
+    background: rgba(15, 157, 88, 0.12);
+    border-color: rgba(15, 157, 88, 0.28);
+    color: var(--color-success-500);
+}
+
+.alert-banner--error {
+    background: rgba(239, 83, 80, 0.12);
+    border-color: rgba(239, 83, 80, 0.28);
+    color: var(--color-danger-500);
+}
+
+/* Layout grid ------------------------------------------------------------- */
+
+.client-detail-content {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.detail-columns {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+}
+
+/* Card surface ------------------------------------------------------------ */
+
+.detail-card {
+    background: var(--color-surface-0);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(16, 20, 34, 0.08);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.detail-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(1.25rem, 2vw, 1.75rem);
+    background: linear-gradient(
+        135deg,
+        rgba(13, 70, 242, 0.12),
+        rgba(13, 70, 242, 0.04)
+    );
+    border-bottom: 1px solid rgba(13, 70, 242, 0.18);
+}
+
+.detail-card__header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-700);
+}
+
+.detail-card__body {
+    padding: clamp(1.5rem, 2vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Info grid --------------------------------------------------------------- */
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.25rem 1.75rem;
+}
+
+.detail-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.detail-item__label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-300);
+    font-weight: 700;
+}
+
+.detail-item__value {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-text-700);
+    word-break: break-word;
+}
+
+.detail-item__value a {
+    color: var(--color-primary-500);
+    text-decoration: none;
+}
+
+.detail-item__value a:hover {
+    text-decoration: underline;
+}
+
+/* Stats tiles ------------------------------------------------------------- */
+
+.stats-tiles {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+.stats-tile {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(16, 20, 34, 0.06);
+    background: var(--color-surface-0);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    transition:
+        transform var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+.stats-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.stats-tile__icon {
+    width: 54px;
+    height: 54px;
+    border-radius: var(--radius-sm);
+    display: grid;
+    place-items: center;
+    font-size: 1.6rem;
+    color: var(--color-primary-500);
+    background: rgba(13, 70, 242, 0.12);
+}
+
+.stats-tile__content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.stats-tile__label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-text-300);
+    font-weight: 700;
+}
+
+.stats-tile__value {
+    font-size: clamp(1.7rem, 3vw, 2.1rem);
+    font-weight: 800;
+    color: var(--color-text-900);
+}
+
+/* Loyalty section --------------------------------------------------------- */
+
+.loyalty-panel {
+    display: grid;
+    gap: 1.4rem;
+}
+
+.loyalty-current {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.25rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(13, 70, 242, 0.14);
+    background: linear-gradient(
+        135deg,
+        rgba(13, 70, 242, 0.08),
+        rgba(13, 70, 242, 0.02)
+    );
+}
+
+.loyalty-current__title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+    color: var(--color-text-300);
+}
+
+.loyalty-current__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.4rem;
+    border-radius: var(--radius-pill);
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #2d3040;
+    background: linear-gradient(135deg, #ffd700, #f6c343);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6);
+}
+
+.loyalty-benefits {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.loyalty-benefits h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-text-700);
+}
+
+.loyalty-benefits ul {
+    margin: 0;
+    padding-left: 1.4rem;
+    color: var(--color-text-500);
+    display: grid;
+    gap: 0.6rem;
+}
+
+.loyalty-benefits li {
+    line-height: 1.5;
+}
+
+/* Order history timeline -------------------------------------------------- */
+
+.timeline {
+    position: relative;
+    padding-left: 1.75rem;
+    display: grid;
+    gap: 1.25rem;
+}
+
+.timeline::before {
+    content: "";
+    position: absolute;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    left: 0.5rem;
+    width: 2px;
+    background: rgba(13, 70, 242, 0.18);
+}
+
+.timeline-entry {
+    position: relative;
+    background: var(--color-surface-0);
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(16, 20, 34, 0.08);
+    box-shadow: var(--shadow-sm);
+    padding: 1rem 1.25rem;
+}
+
+.timeline-entry::before {
+    content: "";
+    position: absolute;
+    left: -1.05rem;
+    top: 1.25rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--color-primary-500);
+    box-shadow: 0 0 0 3px rgba(13, 70, 242, 0.25);
+}
+
+.timeline-entry__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-entry__title {
+    font-weight: 700;
+    color: var(--color-text-700);
+}
+
+.timeline-entry__meta {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: var(--color-text-300);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.timeline-entry__description {
+    margin: 0;
+    color: var(--color-text-500);
+    font-size: 0.9rem;
+}
+
+.timeline-entry__status {
+    margin-top: 0.65rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: rgba(13, 70, 242, 0.12);
+    color: var(--color-primary-500);
+    font-weight: 700;
+}
+
+/* Tags -------------------------------------------------------------------- */
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+}
+
+.tag {
+    padding: 0.35rem 0.85rem;
+    border-radius: var(--radius-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--color-surface-100);
+    color: var(--color-text-500);
+    border: 1px solid rgba(16, 20, 34, 0.08);
+}
+
+.tag:hover {
+    border-color: rgba(13, 70, 242, 0.32);
+    color: var(--color-primary-500);
+}
+
+/* Responsive tweaks ------------------------------------------------------- */
+
+@media (max-width: 960px) {
+    .client-detail-header {
+        align-items: flex-start;
+    }
+
+    .client-detail-actions {
+        width: 100%;
+    }
+
+    .client-detail-actions .btn {
+        flex: 1;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 720px) {
+    .detail-columns {
+        grid-template-columns: 1fr;
+    }
+
+    .client-detail-header h1 {
+        font-size: 1.8rem;
+    }
+
+    .timeline {
+        padding-left: 1.2rem;
+    }
+
+    .timeline-entry::before {
+        left: -0.85rem;
+    }
+}
+
+@media (max-width: 520px) {
+    .client-detail-page {
+        padding: 1rem;
+    }
+
+    .detail-card__body {
+        padding: 1.2rem;
+    }
+
+    .stats-tiles {
+        grid-template-columns: 1fr;
+    }
+}
