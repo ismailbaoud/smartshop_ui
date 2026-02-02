@@ -1,15 +1,25 @@
 // Dashboard Page Component
 
-import React from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
-import { Role } from "../types/enums";
 import { ROUTES } from "../constants/routes";
 import "./Dashboard.css";
 
 const Dashboard: React.FC = () => {
   const navigate = useNavigate();
   const { user, isAdmin, isClient, logout, loading } = useAuth();
+
+  // Redirect users to their role-specific dashboard
+  useEffect(() => {
+    if (user) {
+      if (isAdmin()) {
+        navigate("/admin", { replace: true });
+      } else if (isClient()) {
+        navigate(ROUTES.CLIENT_DASHBOARD, { replace: true });
+      }
+    }
+  }, [user, isAdmin, isClient, navigate]);
 
   const handleLogout = async () => {
     try {
@@ -30,6 +40,16 @@ const Dashboard: React.FC = () => {
     );
   }
 
+  // If admin or client, don't render this page (will redirect)
+  if (isAdmin() || isClient()) {
+    return (
+      <div className="loading-container">
+        <div className="spinner-large"></div>
+        <p>Redirecting to your dashboard...</p>
+      </div>
+    );
+  }
+
   return (
     <div className="dashboard-container">
       <div className="dashboard-header">
@@ -46,8 +66,10 @@ const Dashboard: React.FC = () => {
             <p>
               Hello, <strong>{user.userName}</strong>!
             </p>
-            <span className={`role-badge ${user.role.toLowerCase()}`}>
-              {user.role}
+            <span
+              className={`role-badge ${user.role?.toLowerCase() || "user"}`}
+            >
+              {user.role || "User"}
             </span>
           </div>
           <button
@@ -78,59 +100,11 @@ const Dashboard: React.FC = () => {
       </div>
 
       <div className="dashboard-content">
-        {isAdmin() && (
-          <div className="dashboard-section">
-            <h2>Admin Features</h2>
-            <div className="feature-grid">
-              <div className="feature-card">
-                <h3>👥 Clients</h3>
-                <p>Manage client accounts and loyalty levels</p>
-              </div>
-              <div className="feature-card">
-                <h3>📦 Products</h3>
-                <p>Add, edit, and manage product inventory</p>
-              </div>
-              <div className="feature-card">
-                <h3>🛍️ Orders</h3>
-                <p>View and process all orders</p>
-              </div>
-              <div className="feature-card">
-                <h3>💳 Payments</h3>
-                <p>Track and manage payments</p>
-              </div>
-              <div className="feature-card">
-                <h3>🎟️ Promo Codes</h3>
-                <p>Create and manage promotional codes</p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {isClient() && (
-          <div className="dashboard-section">
-            <h2>Client Features</h2>
-            <div className="feature-grid">
-              <div className="feature-card">
-                <h3>📦 Browse Products</h3>
-                <p>View available products and inventory</p>
-              </div>
-              <div className="feature-card">
-                <h3>🛍️ My Orders</h3>
-                <p>View your order history</p>
-              </div>
-              <div className="feature-card">
-                <h3>🏆 Loyalty Status</h3>
-                <p>Check your loyalty level and benefits</p>
-              </div>
-            </div>
-          </div>
-        )}
-
         <div className="dashboard-info">
-          <h3>🚀 Getting Started</h3>
+          <h3>🚀 Welcome to SmartShop</h3>
           <p>
-            This is your SmartShop dashboard. Use the navigation menu to access
-            different features based on your role.
+            You are being redirected to your dashboard. If you are not
+            redirected automatically, please contact support.
           </p>
         </div>
       </div>
