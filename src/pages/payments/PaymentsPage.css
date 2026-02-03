@@ -1,0 +1,301 @@
+/* ==========================================================================
+   Payments Page – custom styling layered on top of the shared admin layout
+   ========================================================================== */
+
+.payments-page {
+    --payments-accent: var(--color-primary-500);
+    --payments-accent-soft: rgba(13, 70, 242, 0.12);
+    --payments-warning-soft: rgba(244, 180, 0, 0.16);
+    --payments-success-soft: rgba(15, 157, 88, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 2.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.payments-page .data-page-header__main h1 {
+    text-transform: capitalize;
+    letter-spacing: 0.014em;
+}
+
+.payments-page .data-page-header__actions .btn {
+    box-shadow: 0 12px 28px rgba(13, 70, 242, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   Alerts
+   -------------------------------------------------------------------------- */
+
+.payments-page .data-alert--info {
+    background: var(--payments-accent-soft);
+    border-color: rgba(13, 70, 242, 0.26);
+    color: var(--color-primary-600);
+}
+
+/* --------------------------------------------------------------------------
+   Filters surface
+   -------------------------------------------------------------------------- */
+
+.payments-page .data-controls-surface {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(13, 70, 242, 0.035),
+            rgba(16, 20, 34, 0.02)
+        ),
+        var(--color-surface-0);
+}
+
+.payments-page .data-filter-input,
+.payments-page .data-filter-select {
+    background: rgba(255, 255, 255, 0.95);
+}
+
+.payments-page .data-filter-input:focus,
+.payments-page .data-filter-select:focus {
+    border-color: rgba(13, 70, 242, 0.42);
+    box-shadow: 0 0 0 3px rgba(13, 70, 242, 0.12);
+}
+
+/* Compact toggle button */
+.payments-page .btn.btn--compact {
+    min-width: 8.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   Stats cards
+   -------------------------------------------------------------------------- */
+
+.payments-page .data-stat-card:nth-child(1) {
+    border-left: 4px solid var(--payments-accent);
+}
+
+.payments-page .data-stat-card:nth-child(2) {
+    border-left: 4px solid var(--color-success-400);
+}
+
+.payments-page .data-stat-card:nth-child(3) {
+    border-left: 4px solid var(--color-warning-400);
+}
+
+.payments-page .data-stat-card:nth-child(4) {
+    border-left: 4px solid var(--color-info-400);
+}
+
+.payments-page .data-stat-card:nth-child(5) {
+    border-left: 4px solid var(--color-danger-400);
+}
+
+/* --------------------------------------------------------------------------
+   Table styling
+   -------------------------------------------------------------------------- */
+
+.payments-table {
+    width: 100%;
+    min-width: 980px;
+    border-collapse: collapse;
+}
+
+.payments-table__header {
+    padding: 1rem 1.25rem;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-400);
+    position: relative;
+}
+
+.payments-table__header[data-sortable="true"] {
+    cursor: pointer;
+    transition: color var(--transition-base);
+}
+
+.payments-table__header[data-sortable="true"]:hover {
+    color: var(--payments-accent);
+}
+
+.payments-table__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.payments-table__row {
+    transition:
+        background var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+.payments-table__row:hover {
+    background: rgba(13, 70, 242, 0.05);
+    box-shadow: inset 4px 0 0 rgba(13, 70, 242, 0.48);
+}
+
+.payments-table__row:focus-visible {
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--payments-accent);
+    background: rgba(13, 70, 242, 0.12);
+}
+
+.payments-table__cell {
+    padding: 1rem 1.25rem;
+    font-size: 0.95rem;
+    color: var(--color-text-700);
+    border-bottom: 1px solid rgba(16, 20, 34, 0.06);
+    vertical-align: middle;
+}
+
+.payments-table__cell--order {
+    min-width: 180px;
+}
+
+.payments-table__cell--order .btn {
+    padding: 0.45rem 0.85rem;
+    font-size: 0.82rem;
+}
+
+.payments-table__cell--client {
+    font-weight: 600;
+    color: var(--color-text-900);
+}
+
+.payments-table__cell--amount {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.payments-table__cell--method {
+    width: 150px;
+}
+
+.payments-table__method {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.6rem;
+    border-radius: var(--radius-pill);
+    background: rgba(16, 20, 34, 0.05);
+    color: var(--color-text-500);
+    font-size: 0.78rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+}
+
+.payments-table__cell--date {
+    color: var(--color-text-500);
+    font-weight: 600;
+    min-width: 170px;
+}
+
+.payments-table__cell--status {
+    width: 160px;
+}
+
+.payments-table__cell--status .data-status-badge--success {
+    border-color: rgba(15, 157, 88, 0.4);
+}
+
+.payments-table__cell--status .data-status-badge--warning {
+    border-color: rgba(244, 180, 0, 0.45);
+}
+
+.payments-table__cell--status .data-status-badge--danger {
+    border-color: rgba(239, 83, 80, 0.45);
+}
+
+.payments-table__cell--actions {
+    width: 180px;
+}
+
+.payments-table__cell--actions .data-table__actions {
+    justify-content: flex-end;
+}
+
+.payments-page .data-table__actions .btn {
+    transition:
+        transform var(--transition-base),
+        box-shadow var(--transition-base);
+}
+
+.payments-page .data-table__actions .btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(13, 70, 242, 0.12);
+}
+
+/* --------------------------------------------------------------------------
+   Empty state
+   -------------------------------------------------------------------------- */
+
+.payments-page .data-empty-state__icon {
+    font-size: 2.75rem;
+    opacity: 0.4;
+}
+
+/* --------------------------------------------------------------------------
+   Loading state
+   -------------------------------------------------------------------------- */
+
+.payments-page .loading-surface {
+    min-height: 360px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(13, 70, 242, 0.08),
+            rgba(92, 125, 247, 0.05)
+        ),
+        var(--color-surface-0);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive adjustments
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+    .payments-table {
+        min-width: 880px;
+    }
+
+    .payments-table__cell,
+    .payments-table__header {
+        padding: 0.95rem 1rem;
+    }
+}
+
+@media (max-width: 820px) {
+    .payments-page {
+        gap: 2rem;
+    }
+
+    .payments-page .data-controls {
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    }
+
+    .payments-page .btn.btn--compact {
+        width: 100%;
+    }
+}
+
+@media (max-width: 640px) {
+    .payments-page .data-controls-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+    }
+
+    .payments-page .data-table__actions {
+        justify-content: flex-start;
+    }
+
+    .payments-table {
+        min-width: 760px;
+    }
+
+    .payments-table__cell,
+    .payments-table__header {
+        padding: 0.85rem 0.9rem;
+    }
+}
